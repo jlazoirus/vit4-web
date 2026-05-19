@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIT4+ — Suplementos esenciales · Lima, Perú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+/* VIT4+ Design Tokens */
+:root {
+  --paper:     #f4f1ea;
+  --paper-2:   #ece8df;
+  --paper-3:   #e1ddd1;
+  --ink:       #0a0a0a;
+  --ink-2:     #1a1a1a;
+  --ink-3:     #3a3a3a;
+  --mute:      #6a665e;
+  --mute-2:    #9a958b;
+  --signal:    #c8e64a;
+  --magnesio-soft:  #c8cdd4;
+  --colageno-soft:  #d4c9b8;
+  --prox1-soft:     #b8ccc0;
+  --prox2-soft:     #b0b8cc;
+  --magnesio:       #1f3a8a;
+  --colageno:       #e87a3e;
+  --prox1:          #2d6a4f;
+  --prox2:          #7a2e3a;
+  --font-sans:  'Geist', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono:  'Geist Mono', ui-monospace, 'SF Mono', monospace;
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --shadow-bottle: 0 14px 44px rgba(0,0,0,0.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+::selection { background: rgba(10,10,10,0.12); }
+input, textarea { font: inherit; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+// ─── DATA LAYER ──────────────────────────────────────────────────────────
+const VIT4_CATALOG = {
+  magnesio: {
+    n: "01", slug: "magnesio",
+    name: "Magnesio", nameUpper: "MAGNESIO", nameTop: "MAGNESIO", nameBottom: "BISGLICINATO",
+    pill: "Quelado*", form: "Bisglicinato quelado", formShort: "Bisglicinato",
+    dose: "400", unit: "mg", caps: "60 cápsulas vegetales", count: "60 Veggie Caps",
+    duration: "1 mes", price: "S/. 89",
+    accent: "#1f3a8a", accentSoft: "#c8cdd4",
+    blurb: "La forma más biodisponible. No irrita el estómago.",
+    long: "El bisglicinato es una forma quelada del magnesio que se absorbe sin competir con minerales en el intestino. La dosis efectiva mínima documentada para apoyar sueño y función muscular es 300 mg — damos 400 mg, en una sola toma diaria.",
+    benefits: ["Apoya la función muscular", "Contribuye al descanso", "Reduce la fatiga"],
+    bottleSpecs: ["400MG MAGNESIO ELEMENTAL · 30 PORCIONES", "APOYA FUNCIÓN MUSCULAR · DESCANSO", "VEGAN · GLUTEN-FREE · NON-GMO"],
+    how: ["2 cápsulas al día", "Preferiblemente en la noche", "Con o sin alimento"],
+    what: ["Bisglicinato de magnesio quelado", "Cápsula vegetal HPMC", "Sin rellenos, sin azúcar"],
+    facts: [["Magnesio elemental","400 mg"],["De bisglicinato","2000 mg"],["Tamaño porción","2 cápsulas"],["Porciones / frasco","30"]],
+    icons: ["VEGANO","SIN GLUTEN","NO GMO","3RD PARTY"],
+    available: true,
+  },
+  colageno: {
+    n: "02", slug: "colageno",
+    name: "Colágeno", nameUpper: "COLÁGENO", nameTop: "COLÁGENO", nameBottom: "HIDROLIZADO",
+    pill: "Tipo I & III*", form: "Hidrolizado · péptidos", formShort: "Hidrolizado",
+    dose: "10", unit: "g", caps: "300 g · 30 porciones", count: "300 g · Sin sabor",
+    duration: "1 mes", price: "S/. 119",
+    accent: "#e87a3e", accentSoft: "#d4c9b8",
+    blurb: "Tipo I y III. Sin sabor, soluble en cualquier líquido.",
+    long: "Colágeno hidrolizado en péptidos bioactivos — la única forma con evidencia clínica para piel, articulaciones y tejido conectivo. La literatura usa 10 g por porción; muchos suplementos del mercado peruano dan 3-5 g. Acá das una cucharada y listo.",
+    benefits: ["Apoya piel, pelo y uñas", "Tejido conectivo articular", "Recuperación post-ejercicio"],
+    bottleSpecs: ["10G PÉPTIDOS POR PORCIÓN · 30 PORCIONES", "APOYA PIEL · TEJIDO CONECTIVO", "GRASS-FED · GLUTEN-FREE · NON-GMO"],
+    how: ["1 cucharada (10 g) al día", "Disolver en agua, café o smoothie", "Cualquier momento del día"],
+    what: ["Colágeno hidrolizado bovino", "Péptidos bioactivos tipo I y III", "Sin sabor, sin azúcar"],
+    facts: [["Colágeno hidrolizado","10 g"],["Proteína total","9 g"],["Tamaño porción","1 cucharada (10 g)"],["Porciones / envase","30"]],
+    icons: ["GRASS-FED","SIN GLUTEN","NO GMO","3RD PARTY"],
+    available: true,
+  },
+  prox1: {
+    n: "03", slug: "prox1", name: "Por anunciar", nameUpper: "—", nameTop: "—", nameBottom: "—",
+    pill: null, bottleSpecs: [], count: "", form: "Esencial 03",
+    dose: "—", unit: "", caps: "Por anunciar", duration: "", price: "—",
+    accent: "#2d6a4f", accentSoft: "#b8ccc0",
+    blurb: "El tercero de los cuatro esenciales. Pronto.",
+    available: false,
+  },
+  prox2: {
+    n: "04", slug: "prox2", name: "Por anunciar", nameUpper: "—", nameTop: "—", nameBottom: "—",
+    pill: null, bottleSpecs: [], count: "", form: "Esencial 04",
+    dose: "—", unit: "", caps: "Por anunciar", duration: "", price: "—",
+    accent: "#7a2e3a", accentSoft: "#b0b8cc",
+    blurb: "El cuarto y último de la línea esencial. Pronto.",
+    available: false,
+  },
+};
+
+// ─── NAV ─────────────────────────────────────────────────────────────────
+function Nav({ current, onNav }) {
+  const links = [
+    ["landing","Productos"],
+    ["learn","Aprende"],
+    ["science","Ciencia"],
+    ["about","Quiénes somos"],
+  ];
+  return (
+    <nav style={{
+      position:"fixed", top:0, left:0, right:0, zIndex:100,
+      background:"rgba(244,241,234,0.92)", backdropFilter:"blur(20px)",
+      borderBottom:"1px solid var(--paper-3)",
+      display:"flex", alignItems:"center", justifyContent:"space-between",
+      padding:"0 48px", height:76,
+    }}>
+      <button onClick={() => onNav("landing")} style={{
+        background:"transparent", border:"none", padding:0,
+        fontFamily:"var(--font-sans)", fontWeight:700, fontSize:32,
+        letterSpacing:"-0.055em", color:"var(--ink)",
+      }}>VIT4+</button>
+
+      <div style={{ display:"flex", gap:0 }}>
+        {links.map(([id,label]) => (
+          <button key={id} onClick={() => onNav(id)} style={{
+            background:"transparent", border:"none",
+            fontFamily:"var(--font-sans)", fontSize:12,
+            color: current===id ? "var(--ink)" : "var(--mute)",
+            padding:"0 18px", lineHeight:"76px",
+            borderBottom: current===id ? "1px solid var(--ink)" : "1px solid transparent",
+            transition:"color 200ms",
+          }}>{label}</button>
+        ))}
+      </div>
+
+      <div style={{ display:"flex", alignItems:"center", gap:18 }}>
+        <span style={{ fontFamily:"var(--font-mono)", fontSize:10, color:"var(--mute-2)", letterSpacing:"0.08em" }}>LIMA · PERÚ</span>
+        <button style={{
+          background:"var(--ink)", color:"var(--paper)",
+          fontFamily:"var(--font-sans)", fontWeight:500, fontSize:12,
+          padding:"9px 20px", border:"none", borderRadius:2, letterSpacing:"0.02em",
+        }}>Comprar</button>
+      </div>
+    </nav>
+  );
+}
+
+// ─── FOOTER ──────────────────────────────────────────────────────────────
+function Footer() {
+  return (
+    <footer style={{
+      borderTop:"1px solid var(--paper-3)",
+      padding:"48px 48px 36px",
+      maxWidth:1280, margin:"100px auto 0",
+    }}>
+      <div style={{ display:"grid", gridTemplateColumns:"1.4fr 1fr 1fr 1fr", gap:48, marginBottom:48 }}>
+        <div>
+          <div style={{ fontFamily:"var(--font-sans)", fontWeight:700, fontSize:36, letterSpacing:"-0.055em", marginBottom:18 }}>VIT4+</div>
+          <div style={{ fontFamily:"var(--font-serif)", fontStyle:"italic", fontSize:18, color:"var(--mute)", letterSpacing:"-0.02em", lineHeight:1.3, marginBottom:24 }}>
+            "Lo que necesitas.<br/>En la dosis correcta."
+          </div>
+          <div style={{ fontFamily:"var(--font-mono)", fontSize:10, color:"var(--mute-2)", letterSpacing:"0.08em" }}>VIT4MAS.PE · LIMA · PERÚ · 2026</div>
+        </div>
+        {[
+          ["Productos",["Magnesio","Colágeno","Esencial 03 — pronto","Esencial 04 — pronto"]],
+          ["Marca",["Por qué VIT4+","Ciencia","Calidad","Contacto"]],
+          ["Legal",["Términos","Privacidad","Envíos","Registros sanitarios"]],
+        ].map(([title,items]) => (
+          <div key={title}>
+            <div style={{ fontFamily:"var(--font-mono)", fontSize:10, color:"var(--mute-2)", letterSpacing:"0.14em", textTransform:"uppercase", marginBottom:16 }}>{title}</div>
+            <ul style={{ listStyle:"none", display:"flex", flexDirection:"column", gap:10 }}>
+              {items.map(it => (
+                <li key={it} style={{ fontFamily:"var(--font-sans)", fontSize:13, color:"var(--mute)", cursor:"pointer" }}>{it}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div style={{ borderTop:"1px solid var(--paper-3)", paddingTop:18, display:"flex", justifyContent:"space-between" }}>
+        <div style={{ fontFamily:"var(--font-mono)", fontSize:10, color:"var(--mute-2)", letterSpacing:"0.06em" }}>© 2026 VIT4MAS PERÚ S.A.C.</div>
+        <div style={{ fontFamily:"var(--font-mono)", fontSize:10, color:"var(--mute-2)", letterSpacing:"0.06em" }}>Reg. sanitario · pendiente</div>
+      </div>
+    </footer>
+  );
+}
+
+// ─── BOTTLE ──────────────────────────────────────────────────────────────
+function Bottle({ accent, nameTop, nameBottom, pill, specs=[], count, n, size="md", soon=false }) {
+  const s = size==="lg" ? 1.6 : size==="sm" ? 0.7 : 1;
+  const w = 160*s;
+  const bodyH = 300*s;
+
+  return (
+    <div style={{ position:"relative", width:w, opacity:soon?0.55:1 }}>
+      <div style={{ width:w, height:5*s, background:"var(--ink)", margin:"0 auto", borderRadius:"3px 3px 0 0", position:"relative", zIndex:2 }}/>
+      <div style={{
+        width:w-14*s, height:24*s, background:"#0a0a0a",
+        margin:`-${2*s}px auto 0`, borderRadius:`${3*s}px ${3*s}px ${1*s}px ${1*s}px`,
+        boxShadow:"inset 0 -2px 4px rgba(255,255,255,0.05), 0 3px 10px rgba(0,0,0,0.45)",
+        backgroundImage:"repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 6px)",
+        position:"relative", zIndex:1,
+      }}/>
+      <div style={{
+        width:w, height:bodyH,
+        background: soon
+          ? "repeating-linear-gradient(45deg,#161616 0 6px,#1c1c1c 6px 12px)"
+          : "linear-gradient(90deg,#050505 0%,#1a1a1a 14%,#232323 50%,#1a1a1a 86%,#050505 100%)",
+        borderRadius:`0 0 ${12*s}px ${12*s}px`,
+        boxShadow:"0 14px 44px rgba(0,0,0,0.45)",
+        marginTop:-4*s, position:"relative", overflow:"hidden",
+        display:"flex", flexDirection:"column",
+        padding:`${20*s}px ${14*s}px ${14*s}px`,
+      }}>
+        <div style={{ textAlign:"center" }}>
+          <div style={{ fontFamily:"var(--font-sans)", fontWeight:700, fontSize:12*s, letterSpacing:"-0.04em", color:"#ffffff" }}>VIT4+</div>
+          {!soon && (
+            <div style={{ fontFamily:"var(--font-mono)", fontSize:6*s, letterSpacing:"0.22em", color:"rgba(255,255,255,0.45)", marginTop:2 }}>N° {n}</div>
+          )}
+        </div>
+
+        {!soon && (
+          <React.Fragment>
+            <div style={{ textAlign:"center", marginTop:24*s }}>
+              <div style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:17*s, letterSpacing:"-0.04em", color:"#ffffff", lineHeight:1.05 }}>{nameTop}</div>
+              <div style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:17*s, letterSpacing:"-0.04em", color:"#ffffff", lineHeight:1.05 }}>{nameBottom}</div>
+              {pill && (
+                <div style={{
+                  display:"inline-block", background:accent, color:"#fff",
+                  fontFamily:"var(--font-sans)", fontWeight:600, fontSize:8*s, letterSpacing:"0.01em",
+                  padding:`${2*s}px ${8*s}px`, borderRadius:999, marginTop:8*s,
+                }}>{pill}</div>
+              )}
+            </div>
+
+            <div style={{ borderTop:"0.5px solid rgba(255,255,255,0.18)", paddingTop:10*s, marginTop:"auto", display:"flex", flexDirection:"column", gap:4*s }}>
+              {specs.map(t => (
+                <div key={t} style={{ fontFamily:"var(--font-sans)", fontWeight:500, fontSize:6*s, letterSpacing:"0.06em", color:"rgba(255,255,255,0.78)", textAlign:"center" }}>{t}</div>
+              ))}
+            </div>
+
+            {count && (
+              <div style={{
+                borderTop:"0.5px solid rgba(255,255,255,0.18)", paddingTop:7*s, marginTop:10*s,
+                display:"flex", justifyContent:"center", gap:8*s,
+                fontFamily:"var(--font-mono)", fontSize:6*s, letterSpacing:"0.1em",
+                color:"rgba(255,255,255,0.55)", textTransform:"uppercase",
+              }}>
+                <span>{count}</span><span>·</span><span>Dietary Supplement</span>
+              </div>
+            )}
+          </React.Fragment>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ─── PRODUCT CARD ─────────────────────────────────────────────────────────
+function ProductCard({ p, onClick }) {
+  const soon = !p.available;
+  return (
+    <div onClick={() => p.available && onClick(p.slug)} style={{
+      border:"1px solid var(--paper-3)", borderRadius:4, overflow:"hidden",
+      background:"var(--paper-2)", cursor:p.available?"pointer":"default",
+      opacity:soon?0.7:1, position:"relative", transition:"border-color 200ms",
+    }}>
+      {soon && (
+        <div style={{
+          position:"absolute", top:12, right:12, zIndex:2,
+          background:"var(--paper)", border:"1px solid var(--paper-3)",
+          color:"var(--mute)", padding:"4px 10px", borderRadius:2,
+          fontFamily:"var(--font-mono)", fontSize:8, letterSpacing:"0.14em", textTransform:"uppercase",
+        }}>Próximamente</div>
+      )}
+      <div style={{
+        height:240, background:"var(--paper)", borderBottom:"1px solid var(--paper-3)",
+        display:"flex", alignItems:"center", justifyContent:"center", position:"relative",
+      }}>
+        <Bottle accent={p.accent} nameTop={p.nameTop} nameBottom={p.nameBottom} pill={p.pill} specs={p.bottleSpecs} count={p.count} n={p.n} size="sm" soon={soon}/>
+        {!soon && <div style={{ position:"absolute", bottom:0, left:0, right:0, height:3, background:p.accentSoft }}/>}
+      </div>
+      <div style={{ padding:"20px 22px 22px" }}>
+        <div style={{ fontFamily:"var(--font-mono)", fontSize:9, color:"var(--mute-2)", letterSpacing:"0.1em", marginBottom:8 }}>VIT4+ · N° {p.n}</div>
+        <div style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:22, color:soon?"var(--mute)":"var(--ink)", letterSpacing:"-0.03em", marginBottom:6 }}>{p.name}</div>
+        <div style={{ fontFamily:"var(--font-sans)", fontSize:12, color:"var(--mute)", lineHeight:1.5, marginBottom:16, minHeight:36 }}>{p.blurb}</div>
+        <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+          <div style={{ fontFamily:"var(--font-mono)", fontSize:10, color:"var(--mute-2)" }}>{p.price} · {p.duration || "—"}</div>
+          <button style={{
+            background:soon?"transparent":"var(--ink)", color:soon?"var(--mute)":"var(--paper)",
+            border:soon?"1px solid var(--paper-3)":"none",
+            padding:"8px 18px", fontFamily:"var(--font-sans)", fontWeight:500, fontSize:11,
+            borderRadius:2, letterSpacing:"0.02em",
+          }}>{soon?"Avisarme":"Ver detalles"}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── DOSE SEAL ────────────────────────────────────────────────────────────
+function DoseSeal({ dose, unit, sub="por porción diaria", size=130 }) {
+  return (
+    <div style={{
+      width:size, height:size, borderRadius:"50%",
+      border:"2px solid var(--ink)",
+      display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center",
+      position:"relative", flexShrink:0,
+    }}>
+      <div style={{ position:"absolute", top:size*0.11, left:0, right:0, fontFamily:"var(--font-mono)", fontSize:size*0.067, letterSpacing:"0.18em", color:"var(--ink)", textAlign:"center", textTransform:"uppercase" }}>Dosis activa</div>
+      <div style={{ fontFamily:"var(--font-sans)", fontWeight:700, fontSize:size*0.38, color:"var(--ink)", letterSpacing:"-0.06em", lineHeight:0.9, marginTop:size*0.06 }}>{dose}</div>
+      <div style={{ fontFamily:"var(--font-sans)", fontWeight:500, fontSize:size*0.11, color:"var(--ink)", letterSpacing:"0.04em", marginTop:2 }}>{unit}</div>
+      <div style={{ position:"absolute", bottom:size*0.11, left:0, right:0, fontFamily:"var(--font-mono)", fontSize:size*0.056, letterSpacing:"0.14em", color:"var(--mute)", textAlign:"center", textTransform:"uppercase" }}>{sub}</div>
+    </div>
+  );
+}
+
+// ─── SECTION LABEL ────────────────────────────────────────────────────────
+function SectionLabel({ n, label }) {
+  return (
+    <div style={{ display:"flex", alignItems:"center", gap:14, marginBottom:40 }}>
+      <span style={{ fontFamily:"var(--font-mono)", fontSize:11, color:"var(--mute-2)", letterSpacing:"0.08em" }}>{String(n).padStart(2,"0")}</span>
+      <div style={{ height:1, width:32, background:"var(--paper-3)" }}/>
+      <span style={{ fontFamily:"var(--font-sans)", fontSize:11, letterSpacing:"0.12em", textTransform:"uppercase", color:"var(--mute)", fontWeight:500 }}>{label}</span>
+    </div>
+  );
+}
+
+// ─── LANDING ──────────────────────────────────────────────────────────────
+function Landing({ onNav }) {
+  const products = Object.values(VIT4_CATALOG);
+
+  return (
+    <div>
+      {/* HERO */}
+      <section style={{ maxWidth:1280, margin:"0 auto", padding:"64px 48px 120px" }}>
+        <div style={{ display:"grid", gridTemplateColumns:"1.2fr 1fr", gap:80, alignItems:"center", minHeight:600 }}>
+          <div>
+            <div style={{ fontFamily:"var(--font-mono)", fontSize:10, color:"var(--mute)", letterSpacing:"0.14em", marginBottom:28, textTransform:"uppercase" }}>Suplementos esenciales · Lima, Perú</div>
+            <h1 style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:"clamp(40px,5.2vw,68px)", letterSpacing:"-0.05em", lineHeight:1, color:"var(--ink)", marginBottom:24 }}>
+              Lo que necesitas.<br/>
+              <span style={{ fontFamily:"var(--font-serif)", fontStyle:"italic", fontWeight:400, color:"var(--mute)", letterSpacing:"-0.03em" }}>En la dosis correcta.</span>
+            </h1>
+            <p style={{ fontFamily:"var(--font-sans)", fontSize:17, color:"var(--ink-3)", lineHeight:1.6, maxWidth:460, marginBottom:44 }}>
+              Empezamos con dos esenciales — magnesio bisglicinato y colágeno hidrolizado. En las cantidades que pide la ciencia. Ni más, ni menos.
+            </p>
+            <div style={{ display:"flex", gap:14, alignItems:"center" }}>
+              <button onClick={() => onNav("product","magnesio")} style={{ background:"var(--ink)", color:"var(--paper)", padding:"16px 36px", fontFamily:"var(--font-sans)", fontWeight:500, fontSize:13, border:"none", borderRadius:2, letterSpacing:"0.02em" }}>Ver productos</button>
+              <button onClick={() => onNav("science")} style={{ background:"transparent", color:"var(--ink)", padding:"16px 20px", fontFamily:"var(--font-sans)", fontSize:13, border:"none", borderBottom:"1px solid var(--ink)", borderRadius:0, letterSpacing:"0.02em", display:"flex", alignItems:"center", gap:6 }}>¿Por qué VIT4+? <span style={{ fontSize:16 }}>→</span></button>
+            </div>
+          </div>
+
+          <div style={{ display:"flex", justifyContent:"center", alignItems:"flex-end", gap:24, position:"relative" }}>
+            {[VIT4_CATALOG.magnesio, VIT4_CATALOG.colageno].map((b,i) => (
+              <div key={b.n} onClick={() => onNav("product",b.slug)} style={{ cursor:"pointer", transform:i===0?"translateY(-12px)":"translateY(12px)" }}>
+                <Bottle accent={b.accent} nameTop={b.nameTop} nameBottom={b.nameBottom} pill={b.pill} specs={b.bottleSpecs} count={b.count} n={b.n} size="md"/>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Catalog strip */}
+        <div style={{ marginTop:80, paddingTop:32, borderTop:"1px solid var(--paper-3)", display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:0 }}>
+          {products.map((p,i) => (
+            <div key={p.n} onClick={() => p.available && onNav("product",p.slug)} style={{ padding:"16px 28px", borderLeft:i>0?"1px solid var(--paper-3)":"none", opacity:p.available?1:0.5, cursor:p.available?"pointer":"default", display:"flex", flexDirection:"column", gap:6 }}>
+              <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+                <span style={{ fontFamily:"var(--font-mono)", fontSize:9, color:"var(--mute-2)", letterSpacing:"0.08em" }}>N° {p.n}</span>
+                <div style={{ width:10, height:10, background:p.available?p.accentSoft:"transparent", border:p.available?"none":"1px dashed var(--mute-2)", borderRadius:1 }}/>
+              </div>
+              <div style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:18, letterSpacing:"-0.03em", color:"var(--ink)" }}>{p.name}</div>
+              <div style={{ display:"flex", alignItems:"baseline", justifyContent:"space-between" }}>
+                <div style={{ fontFamily:"var(--font-mono)", fontSize:9, color:"var(--mute-2)", letterSpacing:"0.06em", textTransform:"uppercase" }}>{p.form}</div>
+                {p.available && (
+                  <div style={{ fontFamily:"var(--font-serif)", fontStyle:"italic", fontSize:22, color:"var(--ink)", letterSpacing:"-0.02em", lineHeight:1 }}>
+                    {p.dose}<span style={{ fontFamily:"var(--font-mono)", fontStyle:"normal", fontSize:10, color:"var(--mute)", marginLeft:3 }}>{p.unit}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* MANIFIESTO */}
+      <section style={{ background:"var(--paper-2)", padding:"100px 48px", borderTop:"1px solid var(--paper-3)", borderBottom:"1px solid var(--paper-3)" }}>
+        <div style={{ maxWidth:980, margin:"0 auto", display:"grid", gridTemplateColumns:"1fr 1.4fr", gap:80, alignItems:"start" }}>
+          <SectionLabel n={1} label="Por qué VIT4+"/>
+          <div>
+            <div style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:40, letterSpacing:"-0.04em", lineHeight:1.05, color:"var(--ink)", marginBottom:32 }}>
+              La mayoría de suplementos<br/>
+              <span style={{ fontFamily:"var(--font-serif)", fontStyle:"italic", fontWeight:400, color:"var(--mute)" }}>no tienen suficiente.</span>
+            </div>
+            <div style={{ fontFamily:"var(--font-sans)", fontSize:16, color:"var(--ink-3)", lineHeight:1.7, marginBottom:24 }}>
+              La dosis efectiva mínima documentada para magnesio es <strong style={{ color:"var(--ink)", fontWeight:600 }}>300 mg</strong>. La mayoría de productos peruanos da 100–150. Para colágeno hidrolizado los estudios usan <strong style={{ color:"var(--ink)", fontWeight:600 }}>10 g</strong>. Lo que encuentras en farmacia rara vez pasa los 5.
+            </div>
+            <div style={{ fontFamily:"var(--font-sans)", fontSize:16, color:"var(--ink-3)", lineHeight:1.7 }}>
+              Damos lo que la ciencia indica, en la forma que el cuerpo absorbe. Sin ingredientes decorativos para inflar la etiqueta.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PRODUCTOS GRID */}
+      <section style={{ maxWidth:1280, margin:"0 auto", padding:"100px 48px 80px" }}>
+        <SectionLabel n={2} label="Catálogo"/>
+        <h2 style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:48, letterSpacing:"-0.04em", lineHeight:1.05, color:"var(--ink)", marginBottom:16 }}>
+          Dos esenciales activos.<br/>
+          <span style={{ fontFamily:"var(--font-serif)", fontStyle:"italic", fontWeight:400, color:"var(--mute)" }}>Dos por anunciar.</span>
+        </h2>
+        <p style={{ fontFamily:"var(--font-sans)", fontSize:15, color:"var(--mute)", lineHeight:1.7, maxWidth:480, marginBottom:56 }}>
+          La línea esencial de VIT4+ se completa con cuatro suplementos. Los dos primeros ya están aquí.
+        </p>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:20 }}>
+          {products.map(p => <ProductCard key={p.n} p={p} onClick={slug => onNav("product",slug)}/>)}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ─── PRODUCT DETAIL ───────────────────────────────────────────────────────
+function ProductDetail({ product, onNav }) {
+  const p = VIT4_CATALOG[product] || VIT4_CATALOG.magnesio;
+  const [qty, setQty] = React.useState(1);
+  const [sub, setSub] = React.useState("once");
+  const others = Object.values(VIT4_CATALOG).filter(x => x.slug !== p.slug);
+
+  return (
+    <div>
+      {/* Breadcrumb */}
+      <div style={{ maxWidth:1280, margin:"0 auto", padding:"32px 48px 0", fontFamily:"var(--font-mono)", fontSize:10, color:"var(--mute-2)", letterSpacing:"0.08em" }}>
+        <span style={{ cursor:"pointer" }} onClick={() => onNav("landing")}>PRODUCTOS</span> · <span style={{ color:"var(--ink)" }}>N° {p.n} {p.nameUpper}</span>
+      </div>
+
+      {/* Hero */}
+      <section style={{ maxWidth:1280, margin:"0 auto", padding:"48px 48px 80px" }}>
+        <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:80, alignItems:"center" }}>
+          <div style={{ background:"var(--paper-2)", padding:"80px 60px", display:"flex", justifyContent:"center", alignItems:"center", borderRadius:4, border:"1px solid var(--paper-3)" }}>
+            <Bottle accent={p.accent} nameTop={p.nameTop} nameBottom={p.nameBottom} pill={p.pill} specs={p.bottleSpecs} count={p.count} n={p.n} size="lg"/>
+          </div>
+
+          <div>
+            <div style={{ fontFamily:"var(--font-mono)", fontSize:10, color:"var(--mute-2)", letterSpacing:"0.14em", textTransform:"uppercase", marginBottom:16 }}>VIT4+ · ESENCIAL N° {p.n}</div>
+            <h1 style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:64, letterSpacing:"-0.05em", lineHeight:0.95, color:"var(--ink)", marginBottom:8 }}>{p.name}</h1>
+            <div style={{ fontFamily:"var(--font-serif)", fontStyle:"italic", fontSize:24, color:"var(--mute)", letterSpacing:"-0.02em", marginBottom:28 }}>{p.form}</div>
+
+            <div style={{ display:"flex", alignItems:"center", gap:32, padding:"24px 0", borderTop:"1px solid var(--paper-3)", borderBottom:"1px solid var(--paper-3)", marginBottom:32 }}>
+              <DoseSeal dose={p.dose} unit={p.unit} size={104}/>
+              <div style={{ flex:1 }}>
+                <p style={{ fontFamily:"var(--font-sans)", fontSize:14, color:"var(--ink-3)", lineHeight:1.6 }}>{p.long}</p>
+              </div>
+            </div>
+
+            <div style={{ display:"flex", gap:6, flexWrap:"wrap", marginBottom:32 }}>
+              {p.benefits.map(b => (
+                <div key={b} style={{ fontFamily:"var(--font-sans)", fontSize:11, color:"var(--ink)", background:"var(--paper-2)", border:"1px solid var(--paper-3)", padding:"6px 12px", borderRadius:2, letterSpacing:"0.02em" }}>{b}</div>
+              ))}
+            </div>
+
+            {/* Compra */}
+            <div style={{ background:"var(--paper-2)", border:"1px solid var(--paper-3)", borderRadius:4, padding:24 }}>
+              <div style={{ display:"flex", justifyContent:"space-between", alignItems:"baseline", marginBottom:20 }}>
+                <div style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:32, letterSpacing:"-0.04em" }}>{p.price}</div>
+                <div style={{ fontFamily:"var(--font-mono)", fontSize:10, color:"var(--mute)", letterSpacing:"0.08em" }}>{p.caps}</div>
+              </div>
+              <div style={{ display:"flex", gap:8, marginBottom:16 }}>
+                {[["once","Compra única"],["sub","Suscripción · 15% off"]].map(([id,label]) => (
+                  <button key={id} onClick={() => setSub(id)} style={{ flex:1, padding:12, background:sub===id?"var(--ink)":"transparent", color:sub===id?"var(--paper)":"var(--ink)", border:`1px solid ${sub===id?"var(--ink)":"var(--paper-3)"}`, borderRadius:2, fontFamily:"var(--font-sans)", fontSize:12, fontWeight:500, letterSpacing:"0.02em" }}>{label}</button>
+                ))}
+              </div>
+              <div style={{ display:"flex", gap:8 }}>
+                <div style={{ display:"flex", alignItems:"center", border:"1px solid var(--paper-3)", borderRadius:2 }}>
+                  <button onClick={() => setQty(Math.max(1,qty-1))} style={{ background:"transparent", border:"none", padding:"12px 14px", fontFamily:"var(--font-sans)", fontSize:14, color:"var(--ink)" }}>−</button>
+                  <span style={{ fontFamily:"var(--font-mono)", fontSize:13, width:24, textAlign:"center" }}>{qty}</span>
+                  <button onClick={() => setQty(qty+1)} style={{ background:"transparent", border:"none", padding:"12px 14px", fontFamily:"var(--font-sans)", fontSize:14, color:"var(--ink)" }}>+</button>
+                </div>
+                <button style={{ flex:1, background:"var(--ink)", color:"var(--paper)", border:"none", padding:12, borderRadius:2, fontFamily:"var(--font-sans)", fontWeight:500, fontSize:13, letterSpacing:"0.02em" }}>Agregar al carrito</button>
+              </div>
+            </div>
+
+            <div style={{ display:"flex", gap:4, marginTop:20, flexWrap:"wrap" }}>
+              {(p.icons||[]).map(ic => (
+                <span key={ic} style={{ fontFamily:"var(--font-mono)", fontSize:8, letterSpacing:"0.12em", color:"var(--ink)", border:"0.75px solid var(--ink)", padding:"3px 7px", borderRadius:1 }}>{ic}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Specs */}
+      <section style={{ background:"var(--paper-2)", padding:"80px 48px", borderTop:"1px solid var(--paper-3)" }}>
+        <div style={{ maxWidth:1100, margin:"0 auto", display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:48 }}>
+          <div>
+            <SectionLabel n={1} label="Datos de dosis"/>
+            <div style={{ background:"var(--paper)", border:"1px solid var(--paper-3)", borderRadius:4 }}>
+              {p.facts.map(([k,v]) => (
+                <div key={k} style={{ display:"flex", justifyContent:"space-between", padding:"14px 18px", borderBottom:"1px solid var(--paper-3)" }}>
+                  <div style={{ fontFamily:"var(--font-sans)", fontSize:12, color:"var(--mute)" }}>{k}</div>
+                  <div style={{ fontFamily:"var(--font-mono)", fontSize:12, color:"var(--ink)", fontWeight:500 }}>{v}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <SectionLabel n={2} label="Cómo tomarlo"/>
+            <ul style={{ listStyle:"none" }}>
+              {p.how.map(h => (
+                <li key={h} style={{ display:"flex", alignItems:"baseline", gap:10, marginBottom:14 }}>
+                  <div style={{ width:5, height:5, background:p.accentSoft, marginTop:6, flexShrink:0 }}/>
+                  <div style={{ fontFamily:"var(--font-sans)", fontSize:14, color:"var(--ink-3)", lineHeight:1.6 }}>{h}</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <SectionLabel n={3} label="Ingredientes"/>
+            <ul style={{ listStyle:"none" }}>
+              {p.what.map(h => (
+                <li key={h} style={{ display:"flex", alignItems:"baseline", gap:10, marginBottom:14 }}>
+                  <div style={{ width:5, height:5, background:p.accentSoft, marginTop:6, flexShrink:0 }}/>
+                  <div style={{ fontFamily:"var(--font-sans)", fontSize:14, color:"var(--ink-3)", lineHeight:1.6 }}>{h}</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Otros productos */}
+      <section style={{ maxWidth:1280, margin:"0 auto", padding:"80px 48px" }}>
+        <SectionLabel n={4} label="Los otros esenciales"/>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:20 }}>
+          {others.map(o => <ProductCard key={o.n} p={o} onClick={slug => onNav("product",slug)}/>)}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ─── SCIENCE ──────────────────────────────────────────────────────────────
+function Science({ onNav }) {
+  return (
+    <div>
+      <section style={{ maxWidth:900, margin:"0 auto", padding:"80px 48px 40px" }}>
+        <SectionLabel n={1} label="Por qué VIT4+"/>
+        <h1 style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:72, letterSpacing:"-0.05em", lineHeight:0.96, color:"var(--ink)", marginBottom:32 }}>
+          Ni más,<br/>
+          <span style={{ fontFamily:"var(--font-serif)", fontStyle:"italic", fontWeight:400, color:"var(--mute)" }}>ni menos.</span>
+        </h1>
+        <p style={{ fontFamily:"var(--font-sans)", fontSize:18, color:"var(--ink-3)", lineHeight:1.7, marginBottom:24 }}>
+          Si miras un suplemento típico del mercado peruano, vas a encontrar una de dos cosas: una etiqueta larga de 20+ ingredientes en dosis simbólicas, o un solo activo en cantidad ridícula. Ninguna sirve.
+        </p>
+        <p style={{ fontFamily:"var(--font-sans)", fontSize:18, color:"var(--ink-3)", lineHeight:1.7 }}>
+          VIT4+ se construye sobre cuatro esenciales del bienestar diario, cada uno dosificado en la cantidad que la literatura usa en estudios clínicos. Sin polvo de relleno. Sin "blends propietarios" donde no sabes cuánto hay de qué.
+        </p>
+      </section>
+
+      <section style={{ maxWidth:900, margin:"0 auto", padding:"40px 48px" }}>
+        <SectionLabel n={2} label="Comparación"/>
+        <div style={{ background:"var(--paper-2)", border:"1px solid var(--paper-3)", borderRadius:4, overflow:"hidden" }}>
+          <div style={{ display:"grid", gridTemplateColumns:"1.5fr 1fr 1fr 1fr", padding:"16px 24px", borderBottom:"1px solid var(--paper-3)", background:"var(--paper)" }}>
+            {["Compuesto","Dosis eficaz","Mercado típico","VIT4+"].map(h => (
+              <div key={h} style={{ fontFamily:"var(--font-mono)", fontSize:10, color: h==="VIT4+"?"var(--ink)":"var(--mute-2)", letterSpacing:"0.1em", textTransform:"uppercase" }}>{h}</div>
+            ))}
+          </div>
+          {[
+            ["Magnesio (bisglicinato)","300–400 mg","100–200 mg","400 mg"],
+            ["Colágeno hidrolizado","10 g","3–5 g","10 g"],
+            ["Esencial 03","—","—","Por anunciar"],
+            ["Esencial 04","—","—","Por anunciar"],
+          ].map(([k,eff,mkt,vit]) => (
+            <div key={k} style={{ display:"grid", gridTemplateColumns:"1.5fr 1fr 1fr 1fr", padding:"18px 24px", borderBottom:"1px solid var(--paper-3)", alignItems:"baseline" }}>
+              <div style={{ fontFamily:"var(--font-sans)", fontSize:14, color:"var(--ink)", fontWeight:500 }}>{k}</div>
+              <div style={{ fontFamily:"var(--font-mono)", fontSize:13, color:"var(--mute)" }}>{eff}</div>
+              <div style={{ fontFamily:"var(--font-mono)", fontSize:13, color:"var(--mute)" }}>{mkt}</div>
+              <div style={{ fontFamily:"var(--font-serif)", fontStyle:"italic", fontSize:18, color:"var(--ink)", letterSpacing:"-0.02em" }}>{vit}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section style={{ maxWidth:900, margin:"0 auto", padding:"40px 48px 80px" }}>
+        <SectionLabel n={3} label="Cuatro principios"/>
+        <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:24 }}>
+          {[
+            ["Dosis activa","Cantidades de literatura clínica. Si la dosis útil son 400 mg, das 400 mg — no 50."],
+            ["Forma biodisponible","Bisglicinato, hidrolizado, formas activas. La materia prima importa más que la palabra premium."],
+            ["Sin polvo de relleno","Cero ingredientes decorativos. Cápsulas pequeñas porque hay activo, no almidón."],
+            ["Transparente","Cada cantidad publicada. Sin 'blends propietarios'. Third-party tested."],
+          ].map(([t,d],i) => (
+            <div key={t} style={{ padding:"24px 0", borderTop:"1px solid var(--paper-3)" }}>
+              <div style={{ fontFamily:"var(--font-mono)", fontSize:10, color:"var(--mute-2)", letterSpacing:"0.1em", marginBottom:12 }}>0{i+1}</div>
+              <div style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:20, letterSpacing:"-0.03em", marginBottom:10 }}>{t}</div>
+              <div style={{ fontFamily:"var(--font-sans)", fontSize:14, color:"var(--mute)", lineHeight:1.6 }}>{d}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ─── ABOUT ────────────────────────────────────────────────────────────────
+function About({ onNav }) {
+  return (
+    <div>
+      <section style={{ maxWidth:900, margin:"0 auto", padding:"64px 48px 32px" }}>
+        <SectionLabel n={1} label="Quiénes somos"/>
+        <h1 style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:80, letterSpacing:"-0.05em", lineHeight:0.96, color:"var(--ink)", marginBottom:32 }}>
+          Cuatro esenciales,<br/>
+          <span style={{ fontFamily:"var(--font-serif)", fontStyle:"italic", fontWeight:400, color:"var(--mute)" }}>una decisión clara.</span>
+        </h1>
+        <p style={{ fontFamily:"var(--font-sans)", fontSize:18, color:"var(--ink-3)", lineHeight:1.7, maxWidth:680 }}>
+          VIT4+ nace en Lima en 2026 con una sola idea contraria al mercado: los suplementos no deben tener veinticinco ingredientes. Deben tener cuatro — bien dosificados, bien formulados, sin polvo de relleno.
+        </p>
+      </section>
+
+      <section style={{ background:"var(--paper-2)", padding:"80px 48px", borderTop:"1px solid var(--paper-3)", borderBottom:"1px solid var(--paper-3)" }}>
+        <div style={{ maxWidth:980, margin:"0 auto", display:"grid", gridTemplateColumns:"1fr 1.4fr", gap:80 }}>
+          <SectionLabel n={2} label="Por qué nacemos"/>
+          <div style={{ display:"flex", flexDirection:"column", gap:24 }}>
+            <p style={{ fontFamily:"var(--font-sans)", fontSize:16, color:"var(--ink-3)", lineHeight:1.7 }}>El mercado peruano de suplementos está lleno de productos con etiquetas largas y dosis simbólicas. Frascos con "magnesio + zinc + calcio + B12 + vitamina C + cúrcuma" donde ningún ingrediente llega a la cantidad mínima útil.</p>
+            <p style={{ fontFamily:"var(--font-sans)", fontSize:16, color:"var(--ink-3)", lineHeight:1.7 }}>Nosotros queríamos lo opuesto: pocos productos, cada uno hecho con la dosis que la literatura científica usa en estudios clínicos. Empezamos con dos — magnesio bisglicinato y colágeno hidrolizado — y completaremos los cuatro en los próximos doce meses.</p>
+            <p style={{ fontFamily:"var(--font-sans)", fontSize:16, color:"var(--ink-3)", lineHeight:1.7 }}>No vendemos transformaciones. Vendemos información clara, dosis correctas y la decisión de qué tomar te la dejamos a ti.</p>
+          </div>
+        </div>
+      </section>
+
+      <section style={{ maxWidth:1100, margin:"0 auto", padding:"80px 48px" }}>
+        <SectionLabel n={3} label="Cómo trabajamos"/>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:24 }}>
+          {[
+            ["Dosis activa","Cantidades de literatura clínica. No 'dosis percibida', no 'marketing dose'."],
+            ["Forma biodisponible","Bisglicinato, hidrolizado, formas activas. La materia prima es el producto."],
+            ["Sin polvo de relleno","Cápsulas pequeñas porque hay activo, no almidón. Cero proprietary blends."],
+            ["Third-party tested","Cada lote pasa análisis de potencia y metales pesados por laboratorio externo."],
+          ].map(([t,d],i) => (
+            <div key={t} style={{ padding:"24px 0", borderTop:"1px solid var(--paper-3)" }}>
+              <div style={{ fontFamily:"var(--font-mono)", fontSize:10, color:"var(--mute-2)", letterSpacing:"0.1em", marginBottom:14 }}>0{i+1}</div>
+              <div style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:20, letterSpacing:"-0.03em", marginBottom:10 }}>{t}</div>
+              <div style={{ fontFamily:"var(--font-sans)", fontSize:13, color:"var(--mute)", lineHeight:1.6 }}>{d}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section style={{ background:"var(--paper-2)", padding:"80px 48px", borderTop:"1px solid var(--paper-3)" }}>
+        <div style={{ maxWidth:1100, margin:"0 auto" }}>
+          <SectionLabel n={4} label="Equipo"/>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:32 }}>
+            {[
+              ["Andrea Salas","Fundadora · Nutrición Clínica","Bioquímica con doctorado en metabolismo. Diez años en formulación de suplementos."],
+              ["Mauricio Quispe","Operaciones · Calidad","Industrial. Lleva la cadena desde materia prima hasta análisis de lote."],
+              ["Carla Velarde","Comunicación científica","Investigadora en nutrición. Curaduría de evidencia y notas técnicas."],
+            ].map(([name,role,bio]) => (
+              <div key={name} style={{ display:"flex", flexDirection:"column", gap:12 }}>
+                <div style={{ height:220, background:"var(--paper-3)", borderRadius:4, display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"var(--font-mono)", fontSize:9, color:"var(--mute)", letterSpacing:"0.1em" }}>RETRATO · 4:5</div>
+                <div>
+                  <div style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:18, letterSpacing:"-0.02em" }}>{name}</div>
+                  <div style={{ fontFamily:"var(--font-mono)", fontSize:10, color:"var(--mute-2)", letterSpacing:"0.08em", marginTop:4, textTransform:"uppercase" }}>{role}</div>
+                  <div style={{ fontFamily:"var(--font-sans)", fontSize:13, color:"var(--mute)", lineHeight:1.6, marginTop:10 }}>{bio}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section style={{ maxWidth:800, margin:"0 auto", padding:"100px 48px 40px", textAlign:"center" }}>
+        <div style={{ fontFamily:"var(--font-serif)", fontStyle:"italic", fontSize:36, color:"var(--ink)", letterSpacing:"-0.02em", lineHeight:1.2, marginBottom:32 }}>
+          "Lo que necesitas.<br/>En la dosis correcta."
+        </div>
+        <button onClick={() => onNav("landing")} style={{ background:"var(--ink)", color:"var(--paper)", padding:"14px 32px", fontFamily:"var(--font-sans)", fontWeight:500, fontSize:13, border:"none", borderRadius:2, letterSpacing:"0.02em" }}>Ver productos</button>
+      </section>
+    </div>
+  );
+}
+
+// ─── LEARN ────────────────────────────────────────────────────────────────
+const ARTICLES = [
+  { cat:"MAGNESIO", title:"Por qué el bisglicinato es la mejor forma de magnesio", read:"5 min", excerpt:"Citrato, óxido, glicinato — la diferencia está en cómo el cuerpo absorbe cada forma. La biodisponibilidad cambia hasta cuatro veces entre formas.", featured:true, accent:"#1f3a8a" },
+  { cat:"COLÁGENO", title:"10 g de colágeno hidrolizado: qué dice la literatura", read:"6 min", excerpt:"Revisión de los estudios clínicos sobre dosis efectiva para piel, articulaciones y tejido conectivo.", accent:"#e87a3e" },
+  { cat:"NUTRICIÓN", title:"Dosis efectiva vs. dosis percibida", read:"4 min", excerpt:"La diferencia entre lo que dice una etiqueta y lo que tu cuerpo realmente recibe.", accent:"#0a0a0a" },
+  { cat:"MAGNESIO", title:"Magnesio y calidad del sueño: cómo funciona", read:"7 min", excerpt:"El magnesio activa GABA y reduce cortisol nocturno. Por qué los estudios usan 300–400 mg en la noche.", accent:"#1f3a8a" },
+  { cat:"COLÁGENO", title:"Tipo I, II, III — ¿cuál necesitas?", read:"5 min", excerpt:"Diferencias entre tipos de colágeno y para qué tejidos sirve cada uno.", accent:"#e87a3e" },
+  { cat:"NUTRICIÓN", title:"Cómo leer una etiqueta de suplemento", read:"8 min", excerpt:"Cuatro cosas que importan más que el nombre del producto. Y dos que te están vendiendo humo.", accent:"#0a0a0a" },
+  { cat:"CIENCIA", title:"Proprietary blends: qué son y por qué evitarlos", read:"6 min", excerpt:"Cuando una etiqueta dice 'mezcla propietaria 800 mg', no sabes cuánto hay de qué.", accent:"#0a0a0a" },
+  { cat:"NUTRICIÓN", title:"Cuándo tomar cada suplemento", read:"5 min", excerpt:"Mañana, almuerzo o noche — el momento afecta la absorción y los efectos esperados.", accent:"#0a0a0a" },
+];
+
+function Learn({ onNav }) {
+  const [filter, setFilter] = React.useState("Todos");
+  const cats = ["Todos","Magnesio","Colágeno","Nutrición","Ciencia"];
+  const visible = filter==="Todos" ? ARTICLES : ARTICLES.filter(a => a.cat===filter.toUpperCase());
+  const featured = ARTICLES.find(a => a.featured);
+  const rest = visible.filter(a => !a.featured);
+
+  return (
+    <div>
+      <section style={{ maxWidth:1280, margin:"0 auto", padding:"64px 48px 40px" }}>
+        <SectionLabel n={1} label="Aprende"/>
+        <h1 style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:72, letterSpacing:"-0.05em", lineHeight:0.96, color:"var(--ink)", marginBottom:24 }}>
+          Esenciales y<br/>
+          <span style={{ fontFamily:"var(--font-serif)", fontStyle:"italic", fontWeight:400, color:"var(--mute)" }}>nutrición real.</span>
+        </h1>
+        <p style={{ fontFamily:"var(--font-sans)", fontSize:16, color:"var(--ink-3)", lineHeight:1.7, maxWidth:580 }}>
+          Notas técnicas, revisiones de literatura y respuestas honestas a preguntas que el marketing prefiere evitar. Sin clickbait, sin promesas exageradas.
+        </p>
+      </section>
+
+      {/* Filtros */}
+      <section style={{ maxWidth:1280, margin:"0 auto", padding:"0 48px" }}>
+        <div style={{ display:"flex", gap:8, paddingTop:24, borderTop:"1px solid var(--paper-3)", paddingBottom:32 }}>
+          {cats.map(c => (
+            <button key={c} onClick={() => setFilter(c)} style={{ background:filter===c?"var(--ink)":"transparent", color:filter===c?"var(--paper)":"var(--ink)", border:`1px solid ${filter===c?"var(--ink)":"var(--paper-3)"}`, padding:"8px 18px", borderRadius:2, fontFamily:"var(--font-sans)", fontSize:12, fontWeight:500, letterSpacing:"0.02em", cursor:"pointer" }}>{c}</button>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured */}
+      {filter==="Todos" && featured && (
+        <section style={{ maxWidth:1280, margin:"0 auto", padding:"0 48px 48px" }}>
+          <div style={{ display:"grid", gridTemplateColumns:"1.2fr 1fr", gap:48, background:"var(--ink)", borderRadius:4, padding:"56px 56px", color:"var(--paper)" }}>
+            <div>
+              <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:24 }}>
+                <span style={{ background:featured.accent, color:"#fff", fontFamily:"var(--font-sans)", fontWeight:600, fontSize:10, padding:"3px 10px", borderRadius:999, letterSpacing:"0.04em" }}>{featured.cat}</span>
+                <span style={{ fontFamily:"var(--font-mono)", fontSize:10, color:"rgba(244,241,234,0.55)", letterSpacing:"0.08em" }}>DESTACADO · {featured.read.toUpperCase()}</span>
+              </div>
+              <h2 style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:44, letterSpacing:"-0.04em", lineHeight:1.05, marginBottom:24 }}>{featured.title}</h2>
+              <p style={{ fontFamily:"var(--font-sans)", fontSize:16, color:"rgba(244,241,234,0.78)", lineHeight:1.6, marginBottom:32 }}>{featured.excerpt}</p>
+              <button style={{ background:"var(--paper)", color:"var(--ink)", padding:"12px 28px", border:"none", borderRadius:2, fontFamily:"var(--font-sans)", fontWeight:500, fontSize:13, letterSpacing:"0.02em", cursor:"pointer" }}>Leer nota →</button>
+            </div>
+            <div style={{ background:"rgba(244,241,234,0.05)", borderRadius:4, display:"flex", alignItems:"center", justifyContent:"center", minHeight:320, fontFamily:"var(--font-mono)", fontSize:10, color:"rgba(244,241,234,0.3)", letterSpacing:"0.12em" }}>IMAGEN · 4:3</div>
+          </div>
+        </section>
+      )}
+
+      {/* Grid */}
+      <section style={{ maxWidth:1280, margin:"0 auto", padding:"0 48px 80px" }}>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:24 }}>
+          {rest.map((a,i) => (
+            <div key={i} style={{ border:"1px solid var(--paper-3)", borderRadius:4, background:"var(--paper)", padding:"28px 28px 32px", cursor:"pointer", transition:"border-color 200ms", display:"flex", flexDirection:"column", gap:16 }}>
+              <div style={{ height:140, background:"var(--paper-2)", borderRadius:2, display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"var(--font-mono)", fontSize:9, color:"var(--mute-2)", letterSpacing:"0.1em" }}>IMAGEN</div>
+              <div>
+                <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
+                  <span style={{ background:a.accent, color:"#fff", fontFamily:"var(--font-sans)", fontWeight:600, fontSize:9, padding:"2px 8px", borderRadius:999, letterSpacing:"0.04em" }}>{a.cat}</span>
+                  <span style={{ fontFamily:"var(--font-mono)", fontSize:9, color:"var(--mute-2)", letterSpacing:"0.06em" }}>{a.read}</span>
+                </div>
+                <h3 style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:19, letterSpacing:"-0.03em", lineHeight:1.2, marginBottom:10, color:"var(--ink)" }}>{a.title}</h3>
+                <p style={{ fontFamily:"var(--font-sans)", fontSize:13, color:"var(--mute)", lineHeight:1.55 }}>{a.excerpt}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section style={{ background:"var(--paper-2)", padding:"60px 48px", borderTop:"1px solid var(--paper-3)" }}>
+        <div style={{ maxWidth:720, margin:"0 auto", textAlign:"center" }}>
+          <div style={{ fontFamily:"var(--font-mono)", fontSize:10, color:"var(--mute-2)", letterSpacing:"0.14em", marginBottom:16, textTransform:"uppercase" }}>Newsletter técnico</div>
+          <div style={{ fontFamily:"var(--font-sans)", fontWeight:600, fontSize:32, letterSpacing:"-0.04em", lineHeight:1.1, marginBottom:16 }}>
+            Una nota al mes.<br/>
+            <span style={{ fontFamily:"var(--font-serif)", fontStyle:"italic", fontWeight:400, color:"var(--mute)" }}>Sin promociones.</span>
+          </div>
+          <p style={{ fontFamily:"var(--font-sans)", fontSize:14, color:"var(--mute)", lineHeight:1.6, maxWidth:500, margin:"0 auto 32px" }}>
+            Una revisión de evidencia, una pregunta de nutrición común, y nada más.
+          </p>
+          <div style={{ display:"flex", gap:8, maxWidth:440, margin:"0 auto" }}>
+            <input placeholder="tu@correo.com" style={{ flex:1, padding:"12px 16px", fontFamily:"var(--font-sans)", fontSize:14, border:"1px solid var(--paper-3)", borderRadius:2, background:"var(--paper)", color:"var(--ink)", outline:"none" }}/>
+            <button style={{ background:"var(--ink)", color:"var(--paper)", padding:"12px 24px", border:"none", borderRadius:2, fontFamily:"var(--font-sans)", fontWeight:500, fontSize:13, letterSpacing:"0.02em", cursor:"pointer" }}>Suscribirme</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ─── APP ──────────────────────────────────────────────────────────────────
+function App() {
+  const [view, setView] = React.useState("landing");
+  const [product, setProduct] = React.useState("magnesio");
+
+  const navigate = (v, p) => {
+    if (p) setProduct(p);
+    setView(v);
+    window.scrollTo({ top:0, behavior:"smooth" });
+  };
+
+  return (
+    <div style={{ minHeight:"100vh", background:"var(--paper)" }}>
+      <Nav current={view} onNav={navigate}/>
+      <main style={{ paddingTop:76 }}>
+        {view==="landing"  && <Landing onNav={navigate}/>}
+        {view==="product"  && <ProductDetail product={product} onNav={navigate}/>}
+        {view==="science"  && <Science onNav={navigate}/>}
+        {view==="about"    && <About onNav={navigate}/>}
+        {view==="learn"    && <Learn onNav={navigate}/>}
+      </main>
+      <Footer/>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
